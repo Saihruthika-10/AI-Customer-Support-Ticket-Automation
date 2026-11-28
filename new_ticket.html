@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Create Ticket{% endblock %}
+{% block content %}
+<div class="narrow">
+  <p class="eyebrow">CUSTOMER SUPPORT</p><h1>Create a ticket</h1><p class="muted">The demo classifies the ticket using transparent keyword rules.</p>
+  <section class="panel">
+    <form method="post">
+      <label for="customer">Customer name</label><input id="customer" name="customer" required maxlength="80" placeholder="e.g. Alex Kumar">
+      <label for="subject">Subject</label><input id="subject" name="subject" required maxlength="140" placeholder="e.g. Unable to access my account">
+      <label for="description">Description</label><textarea id="description" name="description" required maxlength="3000" rows="7" placeholder="Describe the issue. Do not include passwords, OTPs or payment card details."></textarea>
+      <button class="button" type="submit">Create and classify ticket</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

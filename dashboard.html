@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Support Dashboard{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div><p class="eyebrow">CUSTOMER OPERATIONS</p><h1>Support dashboard</h1><p class="muted">Organize, prioritize and track incoming customer requests.</p></div>
+  <a class="button" href="{{ url_for('new_ticket') }}">Create ticket</a>
+</header>
+<section class="metrics">
+  <div class="metric"><span>Total tickets</span><strong>{{ counts.total }}</strong></div>
+  <div class="metric"><span>Open</span><strong>{{ counts.open }}</strong></div>
+  <div class="metric"><span>In progress</span><strong>{{ counts.in_progress }}</strong></div>
+  <div class="metric"><span>Resolved</span><strong>{{ counts.resolved }}</strong></div>
+</section>
+<section class="panel">
+  <div class="section-head"><h2>Recent tickets</h2><span class="muted">{{ tickets|length }} shown</span></div>
+  {% if tickets %}
+  <div class="table-wrap"><table><thead><tr><th>ID</th><th>Subject</th><th>Customer</th><th>Category</th><th>Priority</th><th>Status</th></tr></thead>
+  <tbody>{% for ticket in tickets %}<tr>
+    <td>#{{ ticket.id }}</td><td><a href="{{ url_for('ticket_detail', ticket_id=ticket.id) }}">{{ ticket.subject }}</a></td>
+    <td>{{ ticket.customer }}</td><td>{{ ticket.category }}</td><td><span class="pill {{ ticket.priority|lower }}">{{ ticket.priority }}</span></td><td>{{ ticket.status }}</td>
+  </tr>{% endfor %}</tbody></table></div>
+  {% else %}<div class="empty"><h3>No tickets yet</h3><p>Create a sample ticket to see automatic categorization and priority.</p><a href="{{ url_for('new_ticket') }}" class="button">Create first ticket</a></div>{% endif %}
+</section>
+{% endblock %}
